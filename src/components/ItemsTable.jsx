@@ -1,8 +1,11 @@
+import { calcTotals, formatCZK } from '../totals.js'
+
 const VAT_RATES = [21, 12, 0]
 
 export const emptyItem = () => ({ name: '', qty: 1, price: 0, vat: 21 })
 
 export default function ItemsTable({ items, onChange }) {
+  const totals = calcTotals(items)
   const update = (i, field, value) =>
     onChange(items.map((item, idx) => (idx === i ? { ...item, [field]: value } : item)))
 
@@ -49,6 +52,11 @@ export default function ItemsTable({ items, onChange }) {
       <button type="button" className="btn" onClick={() => onChange([...items, emptyItem()])}>
         + Přidat položku
       </button>
+      <dl className="totals">
+        <dt>Bez DPH</dt><dd>{formatCZK(totals.base)}</dd>
+        <dt>DPH</dt><dd>{formatCZK(totals.vat)}</dd>
+        <dt>Celkem k úhradě</dt><dd><strong>{formatCZK(totals.total)}</strong></dd>
+      </dl>
     </div>
   )
 }
