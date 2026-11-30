@@ -62,10 +62,23 @@ Zeleně: U01, U02, U03, U04. Červeně: U05 – U12 (naplánováno na další sp
 
 | Označená úloha (název) | Popis problémů | Vyhodnocení |
 |---|---|---|
-| U05 – Položky faktury | | |
-| U06 – Výpočet součtů | | |
-| U07 – Živý náhled faktury | | |
-| U08 – Validace formuláře | | |
+| U05 – Položky faktury | Komponenta `ItemsTable`: přidání a odebrání řádku, sazby DPH 21 / 12 / 0 %. | Splněno |
+| U06 – Výpočet součtů | Plovoucí čárka (0,1 + 0,2 ≠ 0,3) – částky se zaokrouhlují na haléře. Výpočet ověřuje automatický test (`npm test`). | Splněno |
+| U07 – Živý náhled faktury | Všechna data jsou v jednom stavu v `App`, náhled se proto mění okamžitě při psaní. | Splněno |
+| U08 – Validace formuláře | Chyby se nevypisují u každého pole, ale jako seznam nad náhledem, aby byl formulář přehledný. | Splněno |
+
+### 2. Přírůstek
+
+| Označená úloha (název) | Popis |
+|---|---|
+| U05 – Položky faktury | 2. Sprint – splněno v plném rozsahu |
+| U06 – Výpočet součtů | 2. Sprint – splněno v plném rozsahu |
+| U07 – Živý náhled faktury | 2. Sprint – splněno v plném rozsahu |
+| U08 – Validace formuláře | 2. Sprint – splněno v plném rozsahu |
+
+### Rekapitulace Product Backlogu po 2. sprintu
+
+Zeleně: U01 – U08. Červeně: U09 – U12 (naplánováno na 3. sprint).
 
 ---
 
