@@ -3,6 +3,7 @@ import InvoiceHeader from './components/InvoiceHeader.jsx'
 import PartyForm from './components/PartyForm.jsx'
 import ItemsTable, { emptyItem } from './components/ItemsTable.jsx'
 import InvoicePreview from './components/InvoicePreview.jsx'
+import { validate } from './validate.js'
 
 // yyyy-mm-dd pro <input type="date">, posunuté o `days` dní
 const isoDate = (days = 0) => {
@@ -22,6 +23,7 @@ export default function App() {
   const [supplier, setSupplier] = useState(emptyParty)
   const [customer, setCustomer] = useState(emptyParty)
   const [items, setItems] = useState([emptyItem()])
+  const errors = validate({ header, supplier, customer, items })
 
   return (
     <>
@@ -38,6 +40,14 @@ export default function App() {
         </section>
 
         <section className="card preview">
+          {errors.length > 0 ? (
+            <div className="errors" role="alert">
+              <strong>Faktura zatím není kompletní:</strong>
+              <ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul>
+            </div>
+          ) : (
+            <p className="ok">✓ Faktura je kompletní</p>
+          )}
           <InvoicePreview header={header} supplier={supplier} customer={customer} items={items} />
         </section>
       </main>
