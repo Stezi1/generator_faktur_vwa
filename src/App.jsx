@@ -2,6 +2,7 @@ import { useState } from 'react'
 import InvoiceHeader from './components/InvoiceHeader.jsx'
 import PartyForm from './components/PartyForm.jsx'
 import ItemsTable, { emptyItem } from './components/ItemsTable.jsx'
+import InvoicePreview from './components/InvoicePreview.jsx'
 
 // yyyy-mm-dd pro <input type="date">, posunuté o `days` dní
 const isoDate = (days = 0) => {
@@ -37,8 +38,7 @@ export default function App() {
         </section>
 
         <section className="card preview">
-          <h2>Náhled faktury</h2>
-          <p></p>
+          <InvoicePreview header={header} supplier={supplier} customer={customer} items={items} />
         </section>
       </main>
     </>
