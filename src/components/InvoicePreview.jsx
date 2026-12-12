@@ -1,6 +1,7 @@
 import { calcTotals, formatCZK, lineTotal } from '../totals.js'
 
-const formatDate = (iso) => (iso ? new Date(iso).toLocaleDateString('cs-CZ') : '–')
+// 2026-12-12 → 12/12/2026
+const formatDate = (iso) => (iso ? iso.split('-').reverse().join('/') : '–')
 
 function Party({ title, data }) {
   return (
