@@ -88,7 +88,20 @@ Zeleně: U01 – U08. Červeně: U09 – U12 (naplánováno na 3. sprint).
 
 | Označená úloha (název) | Popis problémů | Vyhodnocení |
 |---|---|---|
-| U09 – Platební údaje | | |
-| U10 – Tisk / export do PDF | | |
-| U11 – Uložení rozpracované faktury | | |
-| U12 – Responzivita a finální úpravy | | |
+| U09 – Platební údaje | Variabilní symbol se nepředvyplňuje natvrdo – když je prázdný, použije se číslo faktury. Validace čísla účtu (u převodu) a VS (jen číslice). Navíc: splatnost se při změně data vystavení posune na +14 dní. | Splněno |
+| U10 – Tisk / export do PDF | Při tisku se skryje formulář i hlášky (CSS `@media print`), vytiskne se jen faktura. PDF přes „Uložit jako PDF“ v tisku prohlížeče – bez další knihovny. | Splněno |
+| U11 – Uložení rozpracované faktury | Vlastní hook `useStored` ukládá stav do localStorage. Poškozená data se ignorují. „Nová faktura“ se nejdřív zeptá, aby se data nesmazala omylem. | Splněno |
+| U12 – Responzivita a finální úpravy | Media query byla v CSS před výchozími pravidly a nepřebila je – přesunuto na konec souboru. Na mobilu je formulář v jednom sloupci, tabulky se posouvají do strany. | Splněno |
+
+### 3. Přírůstek
+
+| Označená úloha (název) | Popis |
+|---|---|
+| U09 – Platební údaje | 3. Sprint – splněno v plném rozsahu |
+| U10 – Tisk / export do PDF | 3. Sprint – splněno v plném rozsahu |
+| U11 – Uložení rozpracované faktury | 3. Sprint – splněno v plném rozsahu |
+| U12 – Responzivita a finální úpravy | 3. Sprint – splněno v plném rozsahu |
+
+### Rekapitulace Product Backlogu po 3. sprintu
+
+Zeleně: U01 – U12. Všechny úlohy jsou splněné.
