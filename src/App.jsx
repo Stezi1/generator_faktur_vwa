@@ -3,6 +3,7 @@ import InvoiceHeader from './components/InvoiceHeader.jsx'
 import PartyForm from './components/PartyForm.jsx'
 import ItemsTable, { emptyItem } from './components/ItemsTable.jsx'
 import InvoicePreview from './components/InvoicePreview.jsx'
+import PaymentForm from './components/PaymentForm.jsx'
 import { validate } from './validate.js'
 import { addDays } from './dates.js'
 
@@ -12,6 +13,9 @@ export default function App() {
     number: `${new Date().getFullYear()}001`,
     issued: addDays(null, 0),
     due: addDays(null, 14),
+    payment: 'Převodem',
+    account: '',
+    vs: '', // prázdný = použije se číslo faktury
   })
   const emptyParty = { name: '', street: '', city: '', ico: '', dic: '' }
   const [supplier, setSupplier] = useState(emptyParty)
@@ -31,6 +35,7 @@ export default function App() {
           <PartyForm title="Dodavatel" data={supplier} onChange={setSupplier} />
           <PartyForm title="Odběratel" data={customer} onChange={setCustomer} />
           <ItemsTable items={items} onChange={setItems} />
+          <PaymentForm data={header} onChange={setHeader} />
         </section>
 
         <section className="card preview">

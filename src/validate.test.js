@@ -20,4 +20,8 @@ const bad = validate({
 assert.equal(bad.length, 6)
 assert.ok(bad.includes('IČO dodavatele musí mít 8 číslic.'))
 
+const pay = validate({ ...ok, header: { ...ok.header, payment: 'Převodem', account: ' ', vs: '12a' } })
+assert.deepEqual(pay, ['Vyplňte číslo účtu.', 'Variabilní symbol může mít jen 1–10 číslic.'])
+assert.deepEqual(validate({ ...ok, header: { ...ok.header, payment: 'Hotově', account: '', vs: '' } }), [])
+
 console.log('validate: OK')

@@ -3,6 +3,8 @@ export function validate({ header, supplier, customer, items }) {
   const errors = []
   if (!header.number.trim()) errors.push('Vyplňte číslo faktury.')
   if (header.due < header.issued) errors.push('Splatnost nesmí být dříve než datum vystavení.')
+  if (header.payment === 'Převodem' && !header.account.trim()) errors.push('Vyplňte číslo účtu.')
+  if (header.vs && !/^\d{1,10}$/.test(header.vs)) errors.push('Variabilní symbol může mít jen 1–10 číslic.')
 
   for (const [label, party] of [['dodavatele', supplier], ['odběratele', customer]]) {
     if (!party.name.trim()) errors.push(`Vyplňte název ${label}.`)

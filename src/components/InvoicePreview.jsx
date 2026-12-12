@@ -36,6 +36,16 @@ export default function InvoicePreview({ header, supplier, customer, items }) {
         Datum vystavení: <strong>{formatDate(header.issued)}</strong>
         <br />
         Datum splatnosti: <strong>{formatDate(header.due)}</strong>
+        <br />
+        Způsob platby: <strong>{header.payment}</strong>
+        {header.payment === 'Převodem' && (
+          <>
+            <br />
+            Číslo účtu: <strong>{header.account || '–'}</strong>
+            <br />
+            Variabilní symbol: <strong>{header.vs || header.number}</strong>
+          </>
+        )}
       </p>
 
       <table className="invoice-items">
