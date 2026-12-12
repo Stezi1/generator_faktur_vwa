@@ -4,20 +4,14 @@ import PartyForm from './components/PartyForm.jsx'
 import ItemsTable, { emptyItem } from './components/ItemsTable.jsx'
 import InvoicePreview from './components/InvoicePreview.jsx'
 import { validate } from './validate.js'
-
-// yyyy-mm-dd pro <input type="date">, posunuté o `days` dní
-const isoDate = (days = 0) => {
-  const d = new Date()
-  d.setDate(d.getDate() + days)
-  return d.toLocaleDateString('sv-SE')
-}
+import { addDays } from './dates.js'
 
 export default function App() {
   const [header, setHeader] = useState({
     type: 'Faktura',
     number: `${new Date().getFullYear()}001`,
-    issued: isoDate(),
-    due: isoDate(14),
+    issued: addDays(null, 0),
+    due: addDays(null, 14),
   })
   const emptyParty = { name: '', street: '', city: '', ico: '', dic: '' }
   const [supplier, setSupplier] = useState(emptyParty)

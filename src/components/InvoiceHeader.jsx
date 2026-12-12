@@ -1,3 +1,5 @@
+import { addDays } from '../dates.js'
+
 const TYPES = ['Faktura', 'Zálohová faktura', 'Dobropis']
 
 export default function InvoiceHeader({ data, onChange }) {
@@ -19,7 +21,15 @@ export default function InvoiceHeader({ data, onChange }) {
         </label>
         <label>
           Datum vystavení
-          <input type="date" value={data.issued} onChange={set('issued')} />
+          <input
+            type="date"
+            value={data.issued}
+            // splatnost se posune na +14 dní od nového data vystavení (jde pak ručně změnit)
+            onChange={(e) => {
+              const issued = e.target.value
+              onChange({ ...data, issued, due: issued ? addDays(issued, 14) : data.due })
+            }}
+          />
         </label>
         <label>
           Datum splatnosti
