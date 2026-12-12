@@ -36,6 +36,7 @@ export default function App() {
   const [supplier, setSupplier] = useStored('faktura.supplier', emptyParty)
   const [customer, setCustomer] = useStored('faktura.customer', emptyParty)
   const [items, setItems] = useStored('faktura.items', [emptyItem()])
+  const [contacts, setContacts] = useStored('faktura.contacts', [])
   const errors = validate({ header, supplier, customer, items })
 
   const reset = () => {
@@ -59,8 +60,8 @@ export default function App() {
       <main className="layout">
         <section>
           <InvoiceHeader data={header} onChange={setHeader} />
-          <PartyForm title="Dodavatel" data={supplier} onChange={setSupplier} />
-          <PartyForm title="Odběratel" data={customer} onChange={setCustomer} />
+          <PartyForm title="Dodavatel" data={supplier} onChange={setSupplier} contacts={contacts} onContactsChange={setContacts} />
+          <PartyForm title="Odběratel" data={customer} onChange={setCustomer} contacts={contacts} onContactsChange={setContacts} />
           <ItemsTable items={items} onChange={setItems} />
           <PaymentForm data={header} onChange={setHeader} />
         </section>
