@@ -27,6 +27,9 @@ export default function App() {
     <>
       <header className="app-header">
         <h1>Generátor faktur</h1>
+        <div className="actions">
+          <button className="btn" onClick={() => window.print()}>Tisk / PDF</button>
+        </div>
       </header>
 
       <main className="layout">

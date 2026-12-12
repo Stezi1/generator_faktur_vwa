@@ -19,7 +19,11 @@ h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; }
   color: white;
   padding: 16px 24px;
 }
+.app-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
 .app-header h1 { margin: 0; font-size: 1.4rem; }
+.actions { display: flex; gap: 8px; }
+.app-header .btn { background: white; color: var(--text); border-color: white; }
+.app-header .btn:hover { background: var(--bg); }
 
 .layout {
   display: grid;
@@ -114,3 +118,14 @@ input:focus, select:focus { outline: 2px solid var(--accent); border-color: tran
 }
 .totals dt { color: var(--muted); }
 .totals dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Tisk / PDF: jen samotná faktura, bez formuláře */
+@media print {
+  @page { margin: 15mm; }
+  body { background: white; }
+  .app-header, .layout > section:first-child, .errors, .ok { display: none; }
+  .layout { display: block; padding: 0; }
+  .preview { position: static; border: 0; padding: 0; margin: 0; }
+  .invoice { font-size: 11pt; }
+  .invoice-head { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
