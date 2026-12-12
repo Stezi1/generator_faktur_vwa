@@ -19,6 +19,8 @@ a aplikace z něj vytvoří fakturu s výpočtem DPH, náhledem a možností tis
 | U10 – Tisk / export do PDF | Tlačítko „Tisk / PDF“ – vytiskne jen náhled faktury (přes tisk prohlížeče). |
 | U11 – Uložení rozpracované faktury | Data se ukládají do prohlížeče (localStorage), tlačítko „Nová faktura“ vše vymaže. |
 | U12 – Responzivita a finální úpravy | Použitelnost na mobilu, sjednocení vzhledu, opravy chyb. |
+| U13 – Uložené kontakty *(doplněno po 3. sprintu)* | Údaje dodavatele/odběratele jde uložit a příště vybrat ze seznamu, není nutné je psát znovu. |
+| U14 – Uložené faktury *(doplněno po 3. sprintu)* | Tlačítko „Uložit“ uloží fakturu do seznamu, odkud ji jde později otevřít a dokončit. |
 
 ## Plán sprintů
 
@@ -105,3 +107,7 @@ Zeleně: U01 – U08. Červeně: U09 – U12 (naplánováno na 3. sprint).
 ### Rekapitulace Product Backlogu po 3. sprintu
 
 Zeleně: U01 – U12. Všechny úlohy jsou splněné.
+
+### Doplnění backlogu po schválení
+
+Po 3. sprintu byly do backlogu přidány a hotové úlohy U13 (uložené kontakty) a U14 (uložené faktury). Rozpracovaná faktura se navíc dál ukládá automaticky (U11).
